@@ -1,0 +1,249 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f8ff; /* Azul muy claro */
+    color: #333;
+    transition: background 0.5s ease;
+}
+
+/* Encabezado con animación */
+header {
+    background: linear-gradient(135deg, #1a4cab, #4a90e2);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    animation: slideDown 1s ease-out;
+}
+
+/* Barra de navegación */
+nav {
+    background: #3b5998;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    margin: 0 1rem;
+}
+
+nav ul li a {
+    color: #e0f7fa;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ffeb3b;
+    transform: scale(1.2) rotate(-3deg);
+}
+
+/* Contenido principal */
+main {
+    display: flex;
+    margin: 20px;
+    animation: fadeIn 1.2s ease-in;
+    flex-wrap: wrap;
+}
+
+article {
+    flex: 3;
+    margin-right: 20px;
+}
+
+aside {
+    flex: 1;
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+aside:hover {
+    transform: translateY(-5px);
+}
+
+/* Secciones */
+section {
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+section:hover {
+    transform: scale(1.02);
+}
+
+section img {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* Pie de página */
+footer {
+    background: #1a237e;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 20px;
+    box-shadow: 0 -3px 6px rgba(0,0,0,0.2);
+    animation: slideUp 1s ease-out;
+}
+
+/* Animaciones clave */
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Adaptabilidad responsiva --- */
+@media (max-width: 992px) {
+    main {
+        flex-direction: column;
+    }
+
+    article {
+        margin-right: 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    nav ul li {
+        margin: 0.5rem 0;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        font-size: 1.2rem;
+        padding: 1rem;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+    }
+
+    aside {
+        margin-top: 20px;
+    }
+
+    section img {
+        border-radius: 4px;
+    }
+}
+
+/* 🎨 Estilos generales para tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+table th {
+    background-color: #1a4cab;
+    color: white;
+    font-weight: bold;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tr:hover {
+    background-color: #e6f0ff;
+    transition: 0.3s;
+}
+
+/* 📱 Responsividad para tablas */
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    table tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        padding: 10px;
+        background: #fff;
+    }
+
+    table td {
+        text-align: left;
+        padding: 8px;
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+    }
+
+    table td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+        color: #1a4cab;
+    }
+
+    table th {
+        display: none;
+    }
+}
+
+/* 🎯 Estilos específicos para el calendario */
+#calendario table {
+    background-color: #fff;
+    border: 2px solid #1a4cab;
+}
+
+#calendario th {
+    background-color: #e8992a;
+    color: #fff;
+}
+
+#calendario td {
+    font-size: 0.9rem;
+    color: #333;
+}
